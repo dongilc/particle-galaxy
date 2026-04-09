@@ -1,0 +1,29 @@
+{
+  "name": "galaxy-particle-system",
+  "version": "1.0.0",
+  "description": "Interactive Galaxy Particle System - Vibe Coding Competition",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.galaxy.particle",
+    "productName": "Galaxy Particle System",
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "files": [
+      "main.js",
+      "src/**/*"
+    ],
+    "portable": {
+      "artifactName": "GalaxyParticleSystem.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}

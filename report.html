@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Particle System - 프로젝트 보고서</title>
+<style>
+  :root {
+    --bg: #0a0a1a;
+    --card: #12122a;
+    --border: #2a2a4a;
+    --text: #e0e0f0;
+    --dim: #8888aa;
+    --accent: #4FC3F7;
+    --accent2: #AB47BC;
+    --accent3: #F48FB1;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.7; padding: 40px 20px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+
+  h1 {
+    font-size: 2.2rem; text-align: center; margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    text-align: center; color: var(--dim); font-size: 0.95rem; margin-bottom: 48px;
+  }
+
+  section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 1.3rem; margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  h2 .tag {
+    display: inline-block; font-size: 0.7rem; padding: 2px 10px;
+    border-radius: 20px; margin-left: 8px; vertical-align: middle;
+    font-weight: 400;
+  }
+  .tag-blue { background: rgba(79,195,247,0.15); color: var(--accent); }
+  .tag-purple { background: rgba(171,71,188,0.15); color: var(--accent2); }
+  .tag-pink { background: rgba(244,143,177,0.15); color: var(--accent3); }
+
+  p { margin-bottom: 12px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; }
+  strong { color: #fff; }
+
+  .feature-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px;
+  }
+  .feature-card h3 {
+    font-size: 0.95rem; margin-bottom: 6px; color: var(--accent);
+  }
+  .feature-card p {
+    font-size: 0.85rem; color: var(--dim); margin-bottom: 0;
+  }
+
+  .tech-list {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+  }
+  .tech-badge {
+    background: rgba(79,195,247,0.1); border: 1px solid rgba(79,195,247,0.3);
+    color: var(--accent); padding: 4px 14px; border-radius: 20px;
+    font-size: 0.82rem;
+  }
+
+  .timeline {
+    position: relative; padding-left: 24px; margin-top: 12px;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 6px; top: 4px; bottom: 4px;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 14px; font-size: 0.9rem;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -22px; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+  }
+  .timeline-item .time {
+    color: var(--dim); font-size: 0.78rem;
+  }
+
+  .screenshot-box {
+    background: #000011; border: 1px solid var(--border);
+    border-radius: 8px; padding: 40px; text-align: center;
+    color: var(--dim); font-size: 0.9rem; margin: 12px 0;
+  }
+  .screenshot-box .mock {
+    font-family: monospace; font-size: 0.75rem; line-height: 1.4;
+    text-align: left; display: inline-block; color: var(--accent);
+  }
+
+  .strength-list li { list-style: none; padding-left: 0; }
+  .strength-list li::before { content: '✦ '; color: var(--accent); }
+
+  .limit-list li::before { content: '△ '; color: var(--accent3); }
+  .limit-list li { list-style: none; }
+
+  .todo-list li::before { content: '→ '; color: var(--accent2); }
+  .todo-list li { list-style: none; }
+
+  @media (max-width: 640px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    section { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Galaxy Particle System</h1>
+  <p class="subtitle">Interactive Particle Simulation &mdash; Vibe Coding Competition 2025</p>
+
+  <!-- 1. 기획 -->
+  <section>
+    <h2>1. 기획 <span class="tag tag-blue">Planning</span></h2>
+    <p><strong>어떤 문제를 왜 해결하려 했는가?</strong></p>
+    <p>
+      웹 브라우저만으로 실행 가능한 시각적으로 몰입감 있는 인터랙티브 경험을 30분 내에 만드는 것이 목표였습니다.
+      기존 파티클 시스템 데모들은 단순히 보여주기만 하는 경우가 많아,
+      <strong>사용자가 직접 우주를 조작하는 느낌</strong>을 주는 양방향 상호작용에 집중했습니다.
+    </p>
+    <p>
+      우주/은하 테마를 선택한 이유는: (1) 어두운 배경이 글로우 효과를 극대화하고,
+      (2) 파티클 간 연결선이 별자리처럼 보이며, (3) 중력 메타포가 마우스 인터랙션과 자연스럽게 맞아떨어지기 때문입니다.
+    </p>
+  </section>
+
+  <!-- 2. 구성물 -->
+  <section>
+    <h2>2. 구성물 <span class="tag tag-purple">Features</span></h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>중력장 마우스 추적</h3>
+        <p>마우스 주변 180px 반경에 중력장을 형성하여 400개 파티클이 실시간으로 반응</p>
+      </div>
+      <div class="feature-card">
+        <h3>클릭 폭발 효과</h3>
+        <p>클릭 지점에서 50개 파티클이 방사형으로 퍼지며 페이드아웃</p>
+      </div>
+      <div class="feature-card">
+        <h3>ATTRACT / REPEL 전환</h3>
+        <p>스페이스바로 끌어당기기 ↔ 밀어내기 물리 모드를 즉시 전환</p>
+      </div>
+      <div class="feature-card">
+        <h3>별자리 연결선</h3>
+        <p>가까운 파티클 간 거리 기반 반투명 연결선으로 Constellation 효과 구현</p>
+      </div>
+      <div class="feature-card">
+        <h3>3가지 컬러 모드</h3>
+        <p>Blue / Purple / Rainbow 모드를 1,2,3 키로 실시간 전환</p>
+      </div>
+      <div class="feature-card">
+        <h3>배경 별 애니메이션</h3>
+        <p>120개 고정 별이 사인파 기반으로 반짝이며 우주 분위기 연출</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 실현 방법 -->
+  <section>
+    <h2>3. 실현 방법 <span class="tag tag-blue">Implementation</span></h2>
+    <p><strong>사용 기술</strong></p>
+    <div class="tech-list">
+      <span class="tech-badge">HTML5 Canvas</span>
+      <span class="tech-badge">Vanilla JS</span>
+      <span class="tech-badge">Electron</span>
+      <span class="tech-badge">requestAnimationFrame</span>
+      <span class="tech-badge">Canvas shadowBlur</span>
+    </div>
+
+    <p style="margin-top: 20px;"><strong>AI 도구 활용 과정</strong></p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div><strong>아이디어 브레인스토밍</strong></div>
+        <div class="time">Claude Code와 30분 내 제작 가능한 프로젝트 후보 논의</div>
+      </div>
+      <div class="timeline-item">
+        <div><strong>계획 모드로 설계</strong></div>
+        <div class="time">테마(우주), 인터랙션(전체), 기술 스택 결정</div>
+      </div>
+      <div class="timeline-item">
+        <div><strong>코드 생성</strong></div>
+        <div class="time">파티클 물리 엔진, 렌더링, 이벤트 핸들링을 단일 HTML로 구현</div>
+      </div>
+      <div class="timeline-item">
+        <div><strong>패키징</strong></div>
+        <div class="time">Electron으로 exe 변환, GitHub 배포</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 20px;"><strong>핵심 알고리즘</strong></p>
+    <ul>
+      <li><strong>중력 시뮬레이션</strong>: 마우스와 파티클 간 거리의 역비례 힘 적용 (F = (1 - d/R) * G)</li>
+      <li><strong>연결선 최적화</strong>: 이중 루프 전 Manhattan distance로 빠른 거부 처리</li>
+      <li><strong>잔상 효과</strong>: 매 프레임 반투명 사각형으로 덮어씌워 자연스러운 트레일 생성</li>
+      <li><strong>글로우</strong>: Canvas shadowBlur + shadowColor로 네온 발광 효과</li>
+    </ul>
+  </section>
+
+  <!-- 4. 결과 -->
+  <section>
+    <h2>4. 결과 <span class="tag tag-pink">Result</span></h2>
+    <p>완성된 프로그램의 주요 화면:</p>
+
+    <div class="screenshot-box">
+      <div class="mock">
+   ╔══════════════════════════════════════════════════╗
+   ║  ·    ★        ·    ·           ★       ·       ║
+   ║      ·    ·  ★    ·        ·        ·    ★      ║
+   ║   ★       ·       ·    ★                  ·     ║
+   ║        ·     ● ─ ─ ● ─ ─ ●    ·     ★          ║
+   ║  ·   ★    ●─ ─ ╱ ◎ ╲─ ─ ●         ·            ║
+   ║          ● ─ ─ ╲ ⊕ ╱─ ─ ●   ·          ★       ║
+   ║   ·        ● ─ ─ ● ─ ─ ●        ·     ·        ║
+   ║     ★    ·      ·       ·   ★      ·            ║
+   ║  ·       ★    ·    ·         ·   ★     ·    ·   ║
+   ╠══════════════════════════════════════════════════╣
+   ║              ✦  ATTRACT  ✦                      ║
+   ╚══════════════════════════════════════════════════╝
+      </div>
+      <p style="margin-top: 12px; font-size: 0.8rem;">
+        ◎ = 마우스 중력장 &nbsp; ● = 파티클 &nbsp; ─ = 별자리 연결선 &nbsp; ★ = 배경 별
+      </p>
+    </div>
+
+    <p>
+      400개 파티클이 60fps로 부드럽게 움직이며, 마우스 주변에 중력장이 시각적으로 표시됩니다.
+      클릭 시 화려한 폭발 효과가 발생하고, 가까운 파티클끼리 별자리 연결선이 자동으로 형성됩니다.
+    </p>
+  </section>
+
+  <!-- 5. 특장점 -->
+  <section>
+    <h2>5. 특장점 <span class="tag tag-blue">Strengths</span></h2>
+    <ul class="strength-list">
+      <li><strong>제로 의존성</strong> &mdash; src/index.html 하나로 모든 기능이 동작, 어떤 브라우저에서든 즉시 실행</li>
+      <li><strong>풍부한 인터랙션</strong> &mdash; 단순 관상이 아닌 5가지 입력 방식으로 실시간 조작</li>
+      <li><strong>물리 기반 자연스러움</strong> &mdash; 마찰력, 중력, 반발력으로 유기적인 움직임</li>
+      <li><strong>성능 최적화</strong> &mdash; Manhattan distance 사전 거부로 O(n²) 연결선 계산을 최적화, 60fps 유지</li>
+      <li><strong>시각적 완성도</strong> &mdash; 글로우 효과, 잔상 트레일, 별자리 연결선으로 우주 분위기 극대화</li>
+      <li><strong>포터블 exe</strong> &mdash; 설치 없이 단일 exe 파일로 실행 가능</li>
+    </ul>
+  </section>
+
+  <!-- 6. 한계점 -->
+  <section>
+    <h2>6. 한계점 <span class="tag tag-pink">Limitations</span></h2>
+    <ul class="limit-list">
+      <li>파티클 수 1000개 이상 시 연결선 계산으로 프레임 드랍 가능</li>
+      <li>모바일/터치 환경 미지원 (마우스 이벤트 기반)</li>
+      <li>사운드 효과 미포함</li>
+      <li>파티클 물리가 단순 (충돌 감지, 유체 시뮬레이션 없음)</li>
+      <li>Electron 패키징으로 exe 크기가 비교적 큼</li>
+    </ul>
+  </section>
+
+  <!-- 7. Todo -->
+  <section>
+    <h2>7. Todo <span class="tag tag-purple">Future</span></h2>
+    <ul class="todo-list">
+      <li>WebGL/GPU 가속으로 파티클 10,000개 이상 지원</li>
+      <li>Web Audio API로 인터랙션 사운드 효과 추가</li>
+      <li>터치 이벤트 지원 (모바일/태블릿)</li>
+      <li>파티클 모양 다양화 (별, 하트, 커스텀 이미지)</li>
+      <li>사용자 설정 패널 (파티클 수, 색상, 중력 강도 조절)</li>
+      <li>녹화/공유 기능 (GIF/WebM 내보내기)</li>
+      <li>Spatial hash grid로 연결선 계산 O(n) 최적화</li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>
